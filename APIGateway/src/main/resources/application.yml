@@ -1,0 +1,43 @@
+eureka:
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+server:
+  port: 5001
+
+spring:
+  application:
+    name: APIGateway
+
+  cloud:
+    gateway:
+      routes:
+
+        # USERSERVICE  : http://localhost:5001/user/add
+        - id: UserService
+          uri: lb://USERSERVICE
+          predicates:
+            - Path=/user/**
+
+        # PRODUCTSERVICE  : http://localhost:5001/product/add
+        - id: ProductService
+          uri: lb://PRODUCTSERVICE
+          predicates:
+            - Path=/product/**
+          
+        # PAYMENTSERVICE  : http://localhost:5001/payment/add
+        - id: PaymentService
+          uri: lb://PAYMENTSERVICE
+          predicates:
+            - Path=/payment/**
+            
+        # ORDERSERVICE  : http://localhost:5001/order/add
+        - id: OrderService
+          uri: lb://ORDERSERVICE
+          predicates:
+            - Path=/order/**
+            
+            
